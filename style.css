@@ -1,0 +1,435 @@
+/* ===== Dananz — Figma pixel-perfect clone ===== */
+
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --gray-90: #333333;
+  --gray-70: #141414;
+  --gray-30: #3c3c3c;
+  --gray-10: #9c9c9c;
+  --gray-light: #d9d9d9;
+  --blue: #2c3878;
+  --page-width: 1440px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--white);
+  color: var(--gray-90);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  background: none;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(.16,.84,.44,1), transform 0.7s cubic-bezier(.16,.84,.44,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-fade {
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  .reveal-fade.visible {
+    opacity: 1;
+  }
+}
+.reveal.visible, .reveal-fade.visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-fade { opacity: 1; transform: none; }
+}
+
+/* Scale wrapper keeps the 1440px design pixel-perfect and just scales
+   uniformly down on narrower viewports (see script.js) */
+#scale-wrap {
+  width: var(--page-width);
+  transform-origin: top left;
+  margin: 0 auto;
+}
+
+.page {
+  position: relative;
+  width: var(--page-width);
+  background: var(--white);
+}
+
+.abs {
+  position: absolute;
+}
+
+/* ---------- Typography tokens ---------- */
+.t-72-bold   { font: 700 72px/1.4 "Poppins"; color: var(--gray-90); }
+.t-56-bold   { font: 700 56px/1.4 "Poppins"; color: var(--black); }
+.t-36-semi   { font: 600 36px/1.7 "Poppins"; color: var(--gray-90); }
+.t-36-semi-white { font: 600 36px/1.7 "Poppins"; color: var(--white); }
+.t-32-semi   { font: 600 32px/1.4 "Poppins"; color: var(--gray-90); }
+.t-24-semi   { font: 600 24px/1.4 "Poppins"; color: var(--gray-90); }
+.t-24-semi-black { font: 600 24px/1.4 "Poppins"; color: var(--black); }
+.t-18-reg    { font: 400 18px/1.6 "Poppins"; color: var(--gray-10); }
+.t-18-reg-black { font: 400 18px/1.6 "Poppins"; color: var(--black); }
+.t-18-med    { font: 500 18px/1.5 "Poppins"; color: var(--gray-90); }
+.t-16-reg    { font: 400 16px/1.6 "Poppins"; color: var(--gray-10); }
+.t-16-reg-white { font: 400 16px/1.6 "Poppins"; color: var(--gray-light); }
+.t-16-reg-black { font: 400 16px/1.6 "Poppins"; color: var(--gray-90); }
+.t-16-med    { font: 500 16px/1.5 "Poppins"; color: var(--black); }
+.t-16-med-333{ font: 500 16px/1.5 "Poppins"; color: var(--gray-70); }
+.t-52-reg-white { font: 400 52px/1.6 "Poppins"; color: var(--white); }
+.t-14-med-white { font: 500 14px/1.5 "Poppins"; color: var(--white); }
+.t-14-med-333   { font: 500 14px/1.5 "Poppins"; color: var(--gray-90); }
+
+/* ---------- Lines / dots (CSS replicas of straight decorative vectors) ---------- */
+.line-h {
+  position: absolute;
+  height: 2px;
+  background: var(--black);
+}
+.dot-lg {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gray-light);
+}
+.dot-sm {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gray-90);
+}
+
+/* ---------- Header / Nav ---------- */
+.logo {
+  position: absolute;
+  font: 700 31.93px/1.7 "Poppins";
+  color: var(--black);
+}
+.logo-underline {
+  position: absolute;
+  width: 43.385px;
+  height: 12.5px;
+}
+.logo-dot {
+  position: absolute;
+  width: 3.366px;
+  height: 4.5px;
+}
+
+.nav a {
+  position: absolute;
+  top: 55px;
+  font: 400 16px/1.6 "Poppins";
+  color: var(--gray-90);
+  white-space: nowrap;
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+}
+.nav a.active {
+  font: 600 16px/1.4 "Poppins";
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav a.active::after {
+  transform: scaleX(1);
+}
+.nav a:hover {
+  color: var(--blue);
+}
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.btn {
+  position: absolute;
+  display: inline-flex;
+  align-items: flex-start;
+  padding: 14px 32px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(44, 56, 120, 0.25);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.btn-primary {
+  background: var(--blue);
+  border: 1px solid var(--gray-30);
+}
+.btn-primary:hover { background: #384a9e; }
+.btn-primary span { font: 500 14px/1.5 "Poppins"; color: var(--white); }
+.btn-light {
+  background: var(--white);
+  border: 1px solid var(--gray-30);
+}
+.btn-light:hover { background: var(--gray-90); }
+.btn-light:hover span { color: var(--white); }
+.btn-light span { font: 500 14px/1.5 "Poppins"; color: var(--gray-90); transition: color 0.2s ease; }
+.btn-white {
+  background: var(--white);
+}
+.btn-white:hover { background: var(--gray-light); }
+.btn-white span { font: 500 14px/1.5 "Poppins"; color: var(--gray-90); }
+
+/* ---------- Icons ---------- */
+.icon {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+}
+.icon img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.icon-yt img   { inset: 20.8% 8.33%; }
+.icon-tt img   { inset: 8.33% 13.66%; }
+.icon-fb img   { inset: 8.33%; }
+.icon-ig-a img { inset: 12.5%; }
+.icon-ig-b img { inset: 25.82% 25.12% 30.73% 30.73%; }
+
+a.icon {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+a.icon:hover {
+  transform: scale(1.15);
+}
+a.icon:hover img {
+  filter: brightness(0) saturate(100%) invert(20%) sepia(46%) saturate(1500%) hue-rotate(202deg);
+}
+
+.arrow-link {
+  position: absolute;
+  display: block;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+.arrow-right {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  transition: transform 0.25s ease;
+}
+.arrow-link:hover .arrow-right {
+  transform: translateX(6px);
+}
+
+/* Numbered service / product rows: hover feedback across the whole row */
+.svc-row {
+  position: absolute;
+  cursor: pointer;
+}
+.svc-row:hover .svc-row-title {
+  color: var(--blue);
+}
+.svc-row-title {
+  transition: color 0.2s ease;
+}
+
+/* ---------- Footer CTA band + bottom ---------- */
+.footer-cta {
+  position: absolute;
+  left: 0;
+  width: 1440px;
+  height: 203px;
+  background: var(--blue);
+}
+.footer-bottom-line {
+  position: absolute;
+  height: 1px;
+  background: var(--gray-light);
+}
+
+/* ---------- Section image blocks ---------- */
+.photo-cover {
+  position: absolute;
+  overflow: hidden;
+}
+.photo-cover img {
+  position: absolute;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+.photo-cover:hover img {
+  transform: scale(1.06);
+}
+
+/* Team member photo — wrapper crops the hover zoom without disturbing layout */
+.team-photo-wrap {
+  position: absolute;
+  overflow: hidden;
+}
+.team-photo-wrap img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.team-photo-wrap:hover img {
+  transform: scale(1.08);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  position: absolute;
+  background: var(--white);
+  box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.14);
+}
+.card-avatar {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* ---------- Form ---------- */
+.field {
+  position: absolute;
+  background: var(--white);
+  border: 1px solid var(--gray-10);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(44, 56, 120, 0.12);
+}
+.field.field-invalid {
+  border-color: #e5484d;
+}
+.field.field-invalid:focus-within {
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.12);
+}
+.field.field-valid {
+  border-color: #2f9e5c;
+}
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: 400 16px/1.6 "Poppins";
+  color: var(--gray-90);
+  padding: 0 20px;
+}
+.field textarea {
+  padding: 16px 20px;
+  resize: none;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--gray-10);
+}
+
+.field-error {
+  position: absolute;
+  font: 400 12px/1.3 "Poppins";
+  color: #e5484d;
+  max-width: 420px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.field-error.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.form-success {
+  position: absolute;
+  font: 500 14px/1.5 "Poppins";
+  color: #2f9e5c;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.form-success.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.newsletter-arrow {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.newsletter-arrow:hover {
+  transform: translateX(4px);
+}
+.newsletter-input {
+  transition: box-shadow 0.2s ease;
+}
+.newsletter-input.field-invalid {
+  box-shadow: 0 2px 0 0 #e5484d;
+}
+.newsletter-input.field-valid {
+  box-shadow: 0 2px 0 0 #2f9e5c;
+}
