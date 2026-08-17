@@ -468,7 +468,7 @@ a.icon:hover img {
      ".abs" and were missed once already, which is exactly the bug class
      this comment is here to prevent next time. */
   .abs, .card, .btn, .field, .field-error, .form-success,
-  .logo, .card-avatar,
+  .logo, .nav, .card-avatar,
   h1.abs, h2.abs, p.abs, div.abs, span.abs {
     position: static !important;
     left: auto !important;
@@ -480,6 +480,19 @@ a.icon:hover img {
   }
   .card-avatar { width: 56px !important; height: 56px !important; }
 
+  /* Scroll-reveal animations are designed for a 1440px canvas where elements
+     can fade in as the user scrolls. In the 900px "shrunk" band the page
+     has already been re-flowed vertically and every reveal target ends up
+     on-screen at load — but the IntersectionObserver never fires for them
+     in time (and even the 2s safety net leaves content invisible for the
+     first second of the visit). Force them to the visible/complete state
+     instead of waiting for scroll, otherwise the mobile layout looks empty. */
+  .reveal, .reveal-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
   /* White text relies on a colored background box that is often one of
      the empty decorative rectangles hidden below — force a readable
      color on mobile instead of risking white-on-white. */
@@ -489,13 +502,20 @@ a.icon:hover img {
 
   /* Photo crops use inline px/percent left/top/width/height (the desktop
      crop trick) which otherwise beats these class rules on specificity —
-     force a clean full-bleed object-fit:cover on mobile instead. */
+     force a clean full-bleed object-fit:cover on mobile instead. The
+     `max-height: 100%` is critical: some hero/marketing images ship with
+     inline `height: 155.98%` (or similar) baked in from the design tool
+     so the crop bleeds beyond the cover on the 1440px canvas; without
+     this cap the image escapes the 220px cover height and pushes the
+     whole page down by hundreds of pixels. */
   .photo-cover img, .team-photo-wrap img {
     position: absolute !important;
     left: 0 !important;
     top: 0 !important;
     width: 100% !important;
     height: 100% !important;
+    max-width: none !important;
+    max-height: 100% !important;
     object-fit: cover !important;
   }
 
@@ -536,8 +556,8 @@ a.icon:hover img {
   .btn { display: inline-flex; margin: 8px 0 20px; }
 
   /* ---------- Photos / cards ---------- */
-  .photo-cover { height: 220px !important; margin-bottom: 20px; border-radius: 8px; overflow: hidden; }
-  .team-photo-wrap { height: 260px !important; margin-bottom: 12px; border-radius: 8px; overflow: hidden; }
+  .photo-cover { height: 220px !important; max-height: 220px; margin-bottom: 20px; border-radius: 8px; overflow: hidden; }
+  .team-photo-wrap { height: 260px !important; max-height: 260px; margin-bottom: 12px; border-radius: 8px; overflow: hidden; }
   .card-avatar { margin-bottom: 10px; }
 
   /* ---------- Stat panel (Home / About blue numbers block) ---------- */
