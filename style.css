@@ -433,3 +433,133 @@ a.icon:hover img {
 .newsletter-input.field-valid {
   box-shadow: 0 2px 0 0 #2f9e5c;
 }
+
+/* =========================================================================
+   RESPONSIVE — real breakpoints, not just a scaled-down desktop.
+   Below 900px the fixed 1440px canvas is abandoned in favor of normal
+   document flow: every absolutely-positioned piece becomes static and
+   stacks in DOM order (which already reads top-to-bottom), while purely
+   decorative desktop-only elements (background fill rectangles, divider
+   lines, dots, the rotated year mark, card outline boxes) are hidden.
+   ========================================================================= */
+@media (max-width: 900px) {
+  html, body { overflow-x: hidden; }
+  #scale-wrap {
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  body { min-height: auto !important; }
+
+  .page {
+    /* stays `relative`, not `static` — it must remain the containing
+       block for anything not swept up by the blanket rule below, or
+       stragglers escape to viewport-root coordinates and float over
+       everything else. */
+    position: relative;
+    width: 100% !important;
+    height: auto !important;
+    padding: 28px 20px 40px;
+  }
+
+  /* Collapse absolute positioning into normal flow for content elements.
+     Every custom component class that ever sets position:absolute in the
+     base stylesheet must be listed here — .logo and .card-avatar are not
+     ".abs" and were missed once already, which is exactly the bug class
+     this comment is here to prevent next time. */
+  .abs, .card, .btn, .field, .field-error, .form-success,
+  .logo, .card-avatar,
+  h1.abs, h2.abs, p.abs, div.abs, span.abs {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100%;
+  }
+  .card-avatar { width: 56px !important; height: 56px !important; }
+
+  /* White text relies on a colored background box that is often one of
+     the empty decorative rectangles hidden below — force a readable
+     color on mobile instead of risking white-on-white. */
+  .t-52-reg-white, .t-16-reg-white, .t-36-semi-white, .t-14-med-white {
+    color: var(--gray-90) !important;
+  }
+
+  /* Photo crops use inline px/percent left/top/width/height (the desktop
+     crop trick) which otherwise beats these class rules on specificity —
+     force a clean full-bleed object-fit:cover on mobile instead. */
+  .photo-cover img, .team-photo-wrap img {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  /* Containers whose children rely on being absolutely positioned inside
+     them (cropped photos, composited icon glyphs, arrow icons) keep a
+     relative anchor instead of going fully static. */
+  .photo-cover, .team-photo-wrap, .icon, a.icon, .arrow-link {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+  }
+
+  /* Purely decorative desktop-only elements: hidden, not adapted, because
+     they exist only to sit behind/beside absolutely-positioned neighbors
+     on the 1440px canvas and have no role in a stacked layout. */
+  .abs:empty, .card:empty, .line-h, .dot-lg, .dot-sm,
+  .logo-dot, .logo-underline, .footer-bottom-line, .footer-cta,
+  [data-deco] {
+    display: none !important;
+  }
+
+  /* ---------- Header ---------- */
+  .logo { font-size: 24px; margin-bottom: 14px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 16px; }
+  .nav a { position: static !important; padding: 4px 0; }
+  header .btn, a.btn[href="contact.html"] { margin-bottom: 24px; }
+
+  /* ---------- Typography ---------- */
+  .t-72-bold, .t-56-bold { font-size: clamp(28px, 8vw, 42px) !important; line-height: 1.25 !important; margin-bottom: 16px; }
+  .t-36-semi, .t-36-semi-white { font-size: 24px !important; line-height: 1.4 !important; margin-bottom: 12px; }
+  .t-32-semi { font-size: 21px !important; margin-bottom: 6px; }
+  .t-24-semi, .t-24-semi-black { font-size: 18px !important; margin-bottom: 6px; }
+  .t-18-reg, .t-18-reg-black, .t-18-med { font-size: 15px !important; line-height: 1.6 !important; margin-bottom: 10px; }
+  .t-16-reg, .t-16-reg-white, .t-16-reg-black, .t-16-med, .t-16-med-333 { margin-bottom: 6px; }
+  .t-52-reg-white { font-size: 34px !important; }
+
+  /* ---------- Buttons ---------- */
+  .btn { display: inline-flex; margin: 8px 0 20px; }
+
+  /* ---------- Photos / cards ---------- */
+  .photo-cover { height: 220px !important; margin-bottom: 20px; border-radius: 8px; overflow: hidden; }
+  .team-photo-wrap { height: 260px !important; margin-bottom: 12px; border-radius: 8px; overflow: hidden; }
+  .card-avatar { margin-bottom: 10px; }
+
+  /* ---------- Stat panel (Home / About blue numbers block) ---------- */
+  .t-52-reg-white, .t-16-reg-white { text-align: left; }
+
+  /* ---------- Footer CTA (band hidden above; keep its text readable) --- */
+  a.btn.btn-white { background: var(--blue); }
+  a.btn.btn-white span { color: var(--white); }
+
+  /* ---------- Newsletter row ---------- */
+  .field { margin-bottom: 10px; }
+  .newsletter-arrow { position: static !important; display: inline-block; margin-top: 8px; }
+
+  /* ---------- Social icons ---------- */
+  .icon { display: inline-flex; margin: 0 12px 12px 0; }
+
+  /* ---------- Team grid background fill blocks (plain color divs) ----- */
+  div[style*="background:var(--blue)"]:empty { display: none !important; }
+}
+
+@media (max-width: 480px) {
+  .page { padding: 20px 16px 32px; }
+  .t-72-bold, .t-56-bold { font-size: 28px !important; }
+  .t-36-semi, .t-36-semi-white { font-size: 21px !important; }
+}

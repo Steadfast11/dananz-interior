@@ -3,16 +3,26 @@
   "use strict";
 
   /* ---------------------------------------------------------------------
-   * 1. Responsive scale — keeps the fixed 1440px design pixel-perfect and
-   *    just scales uniformly down on narrower viewports.
+   * 1. Responsive scale — ONLY for the 900–1439px "shrunk desktop" band.
+   *    Below 900px a real responsive layout takes over (see style.css'
+   *    @media rules), so the transform is switched off entirely there.
    * ------------------------------------------------------------------- */
   var DESIGN_WIDTH = 1440;
+  var MOBILE_BREAKPOINT = 900;
   var wrap = document.getElementById("scale-wrap");
   var page = wrap ? wrap.querySelector(".page") : null;
 
   function applyScale() {
     if (!wrap || !page) return;
     var vw = window.innerWidth;
+
+    if (vw < MOBILE_BREAKPOINT) {
+      wrap.style.transform = "none";
+      wrap.style.height = "auto";
+      document.body.style.minHeight = "";
+      return;
+    }
+
     var scale = vw < DESIGN_WIDTH ? vw / DESIGN_WIDTH : 1;
     wrap.style.transform = "scale(" + scale + ")";
     var pageHeight = page.offsetHeight;
