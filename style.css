@@ -522,7 +522,12 @@ a.icon:hover img {
   /* Containers whose children rely on being absolutely positioned inside
      them (cropped photos, composited icon glyphs, arrow icons) keep a
      relative anchor instead of going fully static. */
-  .photo-cover, .team-photo-wrap {
+  /* Compound class selector on purpose: these divs also carry .abs, and
+     div.abs (tag+class) elsewhere in this file otherwise outranks a bare
+     .photo-cover — which forced position:static and let the child img
+     (position:absolute) escape to the nearest positioned ancestor, i.e.
+     .page, covering the ENTIRE page. That was the real bug. */
+  .abs.photo-cover, .abs.team-photo-wrap, .photo-cover, .team-photo-wrap {
     position: relative !important;
     left: auto !important;
     top: auto !important;
