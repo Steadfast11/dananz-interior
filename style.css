@@ -522,7 +522,14 @@ a.icon:hover img {
   /* Containers whose children rely on being absolutely positioned inside
      them (cropped photos, composited icon glyphs, arrow icons) keep a
      relative anchor instead of going fully static. */
-  .photo-cover, .team-photo-wrap, .icon, a.icon, .arrow-link {
+  .photo-cover, .team-photo-wrap {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .icon, a.icon, .arrow-link {
     position: relative !important;
     left: auto !important;
     top: auto !important;
